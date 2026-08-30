@@ -309,34 +309,7 @@
       font-size: 30px;
       cursor: pointer;
     }
-  
-    /* --- STANDARD SCIENTIFIC WEBSITE LAYOUT --- */
-    body { background: #f4f7f9; color: #1f2d33; backdrop-filter: none; }
-    header { background: #ffffff; color: #173042; border-bottom: 1px solid #d8e0e5; box-shadow: 0 2px 12px rgba(25,55,70,.08); }
-    header img { border-color: #d9e2e7; box-shadow: 0 4px 14px rgba(20,50,65,.15); }
-    .intro-text { font-family: 'Roboto', sans-serif; font-style: normal; font-size: 1.05rem; color: #334e5c; }
-    .quote { color: #607985; }
-    .quote::before, .quote::after { color: #607985; }
-    .icon-links a { color: #355b6a; }
-    .icon-links a:hover { color: #0d6b78; }
-    .science-nav { position: sticky; top: 0; z-index: 1000; display: flex; justify-content: center; gap: .45rem; padding: .65rem 1rem; background: #ffffff; border-bottom: 1px solid #dbe3e8; box-shadow: 0 2px 8px rgba(20,50,65,.06); }
-    .science-nav .nav-icon { width: 46px; height: 46px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: #446573; display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem; cursor: pointer; transition: .2s ease; margin: 0; padding: 0; }
-    .science-nav .nav-icon:hover { background: #eef5f7; color: #0d6b78; transform: none; box-shadow: none; }
-    .science-nav .nav-icon.active { background: #e7f1f4; color: #0b5d69; border-color: #c5dbe1; }
-    .section { display: none; width: min(1100px, calc(100% - 32px)); min-height: 52vh; margin: 2rem auto; background: #fff; color: #24343d; padding: 2.5rem; box-shadow: 0 5px 20px rgba(20,50,65,.08); border: 1px solid #e0e7eb; border-radius: 8px; box-sizing: border-box; }
-    .section.page-active { display: block; animation: pageFade .25s ease; }
-    .section-content { padding: 0; opacity: 1; transform: none; animation: none; }
-    .section .close-btn { display: none !important; }
-    h2 { color: #163f50; border-bottom: 2px solid #e4ecef; padding-bottom: .55rem; }
-    a { color: #0b6675; }
-    footer { background: #173a49; margin-top: 2rem; }
-    @keyframes pageFade { from { opacity: 0; } to { opacity: 1; } }
-    @media (max-width: 768px) {
-      .science-nav { overflow-x: auto; justify-content: flex-start; }
-      .section { width: calc(100% - 20px); padding: 1.3rem; margin: 1rem auto; }
-    }
-
-</style>
+  </style>
 </head>
 
 <body>
@@ -414,19 +387,19 @@
     </div>
   </header>
 
-  <nav class="science-nav" aria-label="Primary navigation">
-    <button class="nav-icon active" onclick="showPage('about', this)" title="About" aria-label="About"><i class="fas fa-user"></i></button>
-    <button class="nav-icon" onclick="showPage('research', this)" title="Research" aria-label="Research"><i class="fas fa-flask"></i></button>
-    <button class="nav-icon" onclick="showPage('publications', this)" title="Publications" aria-label="Publications"><i class="fas fa-book-open"></i></button>
-    <button class="nav-icon" onclick="showPage('repositories', this)" title="Repositories" aria-label="Repositories"><i class="fab fa-github"></i></button>
-    <button class="nav-icon" onclick="showPage('awards', this)" title="Awards" aria-label="Awards"><i class="fas fa-award"></i></button>
-    <button class="nav-icon" onclick="showPage('gallery', this)" title="Gallery" aria-label="Gallery"><i class="fas fa-images"></i></button>
-    <button class="nav-icon" onclick="showPage('contact', this)" title="Contact" aria-label="Contact"><i class="fas fa-envelope"></i></button>
+  <nav>
+    <button onclick="toggleSection('about')">About</button>
+    <button onclick="toggleSection('research')">Research</button>
+    <button onclick="toggleSection('publications')">Publications</button>
+    <button onclick="toggleSection('repositories')">Repositories</button>
+    <button onclick="toggleSection('awards')">Awards</button>
+    <button onclick="toggleSection('gallery')">Gallery</button>
+    <button onclick="toggleSection('contact')">Contact</button>
   </nav>
 
   <div id="about" class="section">
       <div class="section-content">
-        
+        <button class="close-btn" onclick="closeSection()">×</button>
         <h2>About Me</h2>
         <p>I have completed my PhD in Theoretical Biophysics at the Institute of Physics, Polish Academy of Sciences, Warsaw. My research focuses on molecular dynamics simulations of intrinsically disordered proteins (IDPs), using a range of computational tools and coarse-grained modeling techniques to explore protein-membrane interactions and aggregation mechanisms.</p>
 
@@ -477,7 +450,7 @@
 
       <div id="research" class="section">
       <div class="section-content">
-        
+        <button class="close-btn" onclick="closeSection()">×</button>
         <h2>Research Interests</h2>
         <ul>
           <li>Molecular Dynamics Simulations</li>
@@ -489,7 +462,7 @@
     </div>
   <div id="publications" class="section">
       <div class="section-content">
-        
+        <button class="close-btn" onclick="closeSection()">×</button>
         <h2>Selected Publications</h2>
          <ul>
            
@@ -521,7 +494,7 @@
   
    <div id="repositories" class="section">
     <div class="section-content">
-      
+      <button class="close-btn" onclick="closeSection()">×</button>
       <h2>My GitHub Repositories</h2>
       <ul>
         <li>
@@ -555,7 +528,7 @@
   
   <div id="awards" class="section">
     <div class="section-content">
-      
+      <button class="close-btn" onclick="closeSection()">×</button>
       <h2>Awards & Recognition</h2>
       <ul>
         <li><strong>2026:</strong> Student Participation Grant — <em>International Membrane Biophysics Meeting</em>, Drübeck</li>
@@ -568,7 +541,7 @@
     <!-- GALLERY SECTION START -->
     <div id="gallery" class="section">
       <div class="section-content">
-        
+        <button class="close-btn" onclick="closeSection()">×</button>
         <h2>Gallery: Conferences & Presentations</h2>
         <div class="gallery-grid">
           <div class="gallery-item">
@@ -631,7 +604,7 @@
 
   <div id="contact" class="section">
       <div class="section-content">
-        
+        <button class="close-btn" onclick="closeSection()">×</button>
         <h2>Contact</h2>
         
         <p><strong>Email:</strong> <a href="mailto:midhun@ifpan.edu.pl">midhun@ifpan.edu.pl</a></p>
@@ -748,27 +721,6 @@
   }
 </script>
 
-
-
-<script>
-  function showPage(id, button) {
-    document.querySelectorAll('.section').forEach(section => {
-      section.classList.remove('open', 'page-active');
-    });
-    const target = document.getElementById(id);
-    if (target) target.classList.add('page-active');
-
-    document.querySelectorAll('.science-nav .nav-icon').forEach(btn => btn.classList.remove('active'));
-    if (button) button.classList.add('active');
-
-    window.scrollTo({ top: document.querySelector('.science-nav').offsetTop, behavior: 'smooth' });
-  }
-
-  document.addEventListener('DOMContentLoaded', function () {
-    const first = document.getElementById('about');
-    if (first) first.classList.add('page-active');
-  });
-</script>
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GNY23PHE3V"></script>
